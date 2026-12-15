@@ -1,0 +1,12 @@
+entry:
+  .: index.ts
+  basics: basics.ts
+  functions: functions.ts
+  json: json-parse.ts
+  numerics: numerics.ts
+  tags: tags.ts
+  utilities: utilities.ts
+format:
+  - esm
+  - cjs
+outDir: lib

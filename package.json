@@ -1,0 +1,124 @@
+{
+	"name": "@zokugun/ts-type-lite",
+	"description": "A collection of helper types to make your TypeScript code cleaner and safer.",
+	"version": "0.0.0",
+	"author": {
+		"name": "Baptiste Augrain",
+		"email": "daiyam@zokugun.org"
+	},
+	"license": "MIT",
+	"homepage": "https://github.com/zokugun/node-ts-type-lite",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/zokugun/node-ts-type-lite.git"
+	},
+	"bugs": {
+		"url": "https://github.com/zokugun/node-ts-type-lite/discussions/categories/issue-triage"
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./lib/index.d.ts"
+		},
+		"./basics": {
+			"types": "./lib/basics.d.ts"
+		},
+		"./functions": {
+			"types": "./lib/functions.d.ts"
+		},
+		"./json": {
+			"types": "./lib/json-parse.d.ts"
+		},
+		"./numerics": {
+			"types": "./lib/numerics.d.ts"
+		},
+		"./tags": {
+			"types": "./lib/tags.d.ts"
+		},
+		"./utilities": {
+			"types": "./lib/utilities.d.ts"
+		}
+	},
+	"types": "./lib/index.d.ts",
+	"scripts": {
+		"audit": "xlint-deps audit",
+		"audit:fix": "npm audit fix --min-release-age=0",
+		"build": "npm run clean && npm run build:out",
+		"build:out": "tsc-leda generate",
+		"build:package": "tsc-leda update-package && npm run lint:package",
+		"changelog:unrelease": "bump-changelog unrelease",
+		"ci:lint": "zizmor .",
+		"ci:lint:fix": "zizmor . --fix=all",
+		"clean": "rimraf .src .test lib",
+		"compile:src": "tsc -p src",
+		"compile:test": "tsc -p test",
+		"lint": "eslint",
+		"lint:all": "npm run lint:package && npm run audit && npm run ci:lint",
+		"lint:fix": "eslint --fix",
+		"lint:package": "fixpack || true",
+		"prepack": "npm run build",
+		"prepare": "husky; npm run lint:package",
+		"release": "bump-n-ship release",
+		"test": "vitest run --reporter tree",
+		"test:coverage": "vitest run --reporter tree --coverage --coverage.reporter text",
+		"test:ui": "vitest --ui --coverage",
+		"test:watch": "vitest",
+		"update:artifacts": "artifact update",
+		"update:ci": "pinact run -min-age 7 -update",
+		"update:deps": "taze --all",
+		"version": "bump-changelog bump",
+		"watch:build": "tsc-watch -p src --onSuccess 'npm run build'",
+		"watch:src": "tsc-watch -p src",
+		"watch:test": "tsc-watch -p test"
+	},
+	"dependencies": {},
+	"devDependencies": {
+		"@commitlint/cli": "20.5.3",
+		"@commitlint/config-conventional": "20.5.3",
+		"@types/node": "20.19.43",
+		"@vitest/coverage-v8": "4.1.12",
+		"@vitest/ui": "4.1.12",
+		"@zokugun/bump-changelog": "0.2.0",
+		"@zokugun/bump-n-ship": "0.3.1",
+		"@zokugun/eslint-config": "0.2.1",
+		"@zokugun/eslint-config-data": "0.2.1",
+		"@zokugun/eslint-config-glossary": "0.2.0",
+		"@zokugun/eslint-config-js": "0.2.1",
+		"@zokugun/eslint-config-md": "0.4.1",
+		"@zokugun/eslint-config-nodejs": "0.2.0",
+		"@zokugun/eslint-config-style": "0.3.1",
+		"@zokugun/eslint-config-test": "0.2.0",
+		"@zokugun/eslint-config-ts": "0.3.2",
+		"@zokugun/tsc-leda": "0.10.0",
+		"@zokugun/vitest-toolkit": "0.4.1",
+		"@zokugun/xlint-deps": "0.3.0",
+		"eslint": "10.16.0",
+		"fixpack": "4.0.0",
+		"husky": "9.1.7",
+		"lint-staged": "16.4.0",
+		"rimraf": "6.1.4",
+		"taze": "19.17.2",
+		"tsc-watch": "7.2.1",
+		"typescript": "5.9.3",
+		"vitest": "4.1.12"
+	},
+	"overrides": {
+		"@typescript-eslint/typescript-estree": {
+			"minimatch": "11.0.11"
+		},
+		"eslint-plugin-import-x": {
+			"minimatch": "11.0.11"
+		},
+		"micromark-extension-math": {
+			"katex": "0.18.2"
+		}
+	},
+	"allowScripts": {
+		"unrs-resolver": true,
+		"fsevents": true
+	},
+	"keywords": [
+		"types",
+		"typescript"
+	]
+}
