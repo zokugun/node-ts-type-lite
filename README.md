@@ -60,13 +60,13 @@ logIds([2, 3]);
 
 ### 2. Filtering Functions by Async Behavior
 
-Use `IsAsyncFunction` and `IsSyncFunction` to retain function types that match the desired behavior.
+Use `AsyncFunctionFilter` and `SyncFunctionFilter` to retain function types that match the desired behavior.
 
 ```typescript
-import type { IsAsyncFunction, IsSyncFunction } from '@zokugun/ts-type-lite';
+import type { AsyncFunctionFilter, SyncFunctionFilter } from '@zokugun/ts-type-lite';
 
-type Fetcher = IsAsyncFunction<(url: string) => Promise<string>>;
-type Logger = IsSyncFunction<(message: string) => void>;
+type Fetcher = AsyncFunctionFilter<(url: string) => Promise<string>>;
+type Logger = SyncFunctionFilter<(message: string) => void>;
 
 const runFetch: Fetcher = async (url) => {
    const res = await fetch(url);
@@ -75,20 +75,18 @@ const runFetch: Fetcher = async (url) => {
 
 const logMessage: Logger = (msg) => console.log(msg);
 
-// This would be a type error — returns a promise but IsSyncFunction rejects it
+// This would be a type error — returns a promise but SyncFunctionFilter rejects it
 // const badLogger: Logger = async (msg) => console.log(msg);
 ```
 
-`IsAsyncFunction` retains functions whose return type is a `Promise`.
-`IsSyncFunction` rejects functions that can return a promise or accept a
-callback as their last parameter.
+`AsyncFunctionFilter` retains functions whose return type is a `Promise`.
+`SyncFunctionFilter` rejects functions that can return a promise or accept a callback as their last parameter.
 
 ---
 
 ### 3. Tagged values
 
-Use `Tagged<T, TagName>` to distinguish values that share a TypeScript base
-type, and `UnwrapBranded<T>` to recover that base type.
+Use `Tagged<T, TagName>` to distinguish values that share a TypeScript base type, and `UnwrapBranded<T>` to recover that base type.
 
 ```typescript
 import type { Tagged, UnwrapBranded } from '@zokugun/ts-type-lite'
@@ -122,12 +120,14 @@ All exports are types; this package has no runtime API.
 | `AnyAsyncIterableFunction`      | Function signature returning an `AsyncIterable`.                                                                        |
 | `AnySyncFunction`               | Broad function signature with `NonPromise<unknown>` as its return type.                                                 |
 | `AnySyncIterableFunction`       | Function signature returning an `Iterable`.                                                                             |
-| `IsAsyncFunction<Fn>`           | Retains `Fn` if its return type is a `Promise`; otherwise resolves to `never`.                                          |
-| `IsSyncFunction<Fn>`            | Retains `Fn` if it returns no `Promise` possibility and has no final callback parameter; otherwise resolves to `never`. |
+| `AsyncFunction<Args, R>`        | Function with parameters `Args` returning `Promise<R>`.                                                                 |
+| `AsyncFunctionFilter<Fn>`       | Retains `Fn` if its return type is a `Promise`; otherwise resolves to `never`.                                          |
 | `LastParameterIsFunction<Args>` | Reports whether a tuple's final parameter is a function, including an optional final function parameter.                |
 | `MaybePromise<T>`               | The union `T \| Promise<T>`; this alias uses native `Promise`, not arbitrary thenables.                                 |
 | `NonCallable<T>`                | Removes callable members from `T`.                                                                                      |
 | `NonPromise<T>`                 | Removes `Promise` members from `T`.                                                                                     |
+| `SyncFunction<Args, R>`         | Function with parameters `Args` returning `NonPromise<R>`.                                                              |
+| `SyncFunctionFilter<Fn>`        | Retains `Fn` if it returns no `Promise` possibility and has no final callback parameter; otherwise resolves to `never`. |
 
 ### Numerics
 

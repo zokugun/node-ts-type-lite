@@ -16,13 +16,13 @@ export type {
 	AnySyncFunction,
 	AnySyncIterableFunction,
 	AsyncFunction,
-	IsAsyncFunction,
-	IsSyncFunction,
+	AsyncFunctionFilter,
 	LastParameterIsFunction,
 	MaybePromise,
 	NonCallable,
 	NonPromise,
 	SyncFunction,
+	SyncFunctionFilter,
 } from './functions.js';
 
 export type {

@@ -3,8 +3,8 @@ import type {
 	AnyAsyncIterableFunction,
 	AnySyncFunction,
 	AnySyncIterableFunction,
-	IsAsyncFunction,
-	IsSyncFunction,
+	AsyncFunctionFilter,
+	SyncFunctionFilter,
 	LastParameterIsFunction,
 	MaybePromise,
 	NonCallable,
@@ -20,11 +20,11 @@ it('functions', () => {
 	type CallbackFn = (id: string, callback: () => void) => void;
 	type OptionalCallbackFn = (id: string, callback?: () => void) => void;
 
-	expectTypeOf<IsAsyncFunction<AsyncFn>>().toEqualTypeOf<AsyncFn>();
-	expectTypeOf<IsAsyncFunction<MixedFn>>().toEqualTypeOf<never>();
-	expectTypeOf<IsSyncFunction<SyncFn>>().toEqualTypeOf<SyncFn>();
-	expectTypeOf<IsSyncFunction<MixedFn>>().toEqualTypeOf<never>();
-	expectTypeOf<IsSyncFunction<CallbackFn>>().toEqualTypeOf<never>();
+	expectTypeOf<AsyncFunctionFilter<AsyncFn>>().toEqualTypeOf<AsyncFn>();
+	expectTypeOf<AsyncFunctionFilter<MixedFn>>().toEqualTypeOf<never>();
+	expectTypeOf<SyncFunctionFilter<SyncFn>>().toEqualTypeOf<SyncFn>();
+	expectTypeOf<SyncFunctionFilter<MixedFn>>().toEqualTypeOf<never>();
+	expectTypeOf<SyncFunctionFilter<CallbackFn>>().toEqualTypeOf<never>();
 	expectTypeOf<LastParameterIsFunction<Parameters<OptionalCallbackFn>>>()
 		.toEqualTypeOf<true>();
 	expectTypeOf<LastParameterIsFunction<readonly [string?, (() => void)?]>>()
@@ -32,7 +32,7 @@ it('functions', () => {
 	expectTypeOf<MaybePromise<string>>().toEqualTypeOf<string | Promise<string>>();
 	expectTypeOf<NonCallable<string | (() => void)>>().toEqualTypeOf<string>();
 	expectTypeOf<NonPromise<string | Promise<number>>>().toEqualTypeOf<string>();
-	expectTypeOf<IsSyncFunction<OptionalCallbackFn>>().toEqualTypeOf<never>();
+	expectTypeOf<SyncFunctionFilter<OptionalCallbackFn>>().toEqualTypeOf<never>();
 
 	expectTypeOf<AnyAsyncFunction>()
 		.toEqualTypeOf<(...args: readonly any[]) => Promise<unknown>>();

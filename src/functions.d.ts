@@ -6,10 +6,10 @@ export type NonCallable<T> = Exclude<T, (...args: readonly unknown[]) => unknown
 export type AsyncFunction<A extends readonly unknown[] = readonly any[], R = unknown> = (...args: A) => Promise<R>;
 export type SyncFunction<A extends readonly unknown[] = readonly any[], R = unknown> = (...args: A) => NonPromise<R>;
 
-export type IsAsyncFunction<Fn extends (...args: readonly any[]) => any> = [ReturnType<Fn>] extends [Promise<unknown>]
+export type AsyncFunctionFilter<Fn extends (...args: readonly any[]) => any> = [ReturnType<Fn>] extends [Promise<unknown>]
 	? Fn
 	: never;
-export type IsSyncFunction<Fn extends (...args: readonly any[]) => any>
+export type SyncFunctionFilter<Fn extends (...args: readonly any[]) => any>
 	= LastParameterIsFunction<Parameters<Fn>> extends true
 		? never
 		: Extract<ReturnType<Fn>, Promise<unknown>> extends never
