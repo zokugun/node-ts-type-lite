@@ -34,14 +34,14 @@ export type IsNegative<T extends NumericPrimitive> =
 			? false
 			: T extends NegativeSign<T> ? true : false;
 
+export type IsNumericLiteral<T> = IsNumericLiteraInternal<LiteralPredicateInput<T>>;
+
 export type IsPositive<T extends NumericPrimitive> =
 	IsAny<T> extends true
 		? boolean
 		: IsNever<T> extends true
 			? false
 			: T extends PositiveSign<T> ? true : false;
-
-export type IsNumericLiteral<T> = IsNumericLiteraInternal<LiteralPredicateInput<T>>;
 
 export type Negative<T extends NumericPrimitive = number> = T extends NegativeInfinity ? never : NegativeSign<T>;
 

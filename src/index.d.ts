@@ -15,12 +15,14 @@ export type {
 	AnyAsyncIterableFunction,
 	AnySyncFunction,
 	AnySyncIterableFunction,
+	AsyncFunction,
 	IsAsyncFunction,
 	IsSyncFunction,
 	LastParameterIsFunction,
 	MaybePromise,
 	NonCallable,
 	NonPromise,
+	SyncFunction,
 } from './functions.js';
 
 export type {
@@ -30,6 +32,7 @@ export type {
 	IsFloat,
 	IsInteger,
 	IsNegative,
+	IsNumericLiteral,
 	IsPositive,
 	Negative,
 	NegativeFloat,
