@@ -1,7 +1,7 @@
 {
 	"name": "@zokugun/ts-type-lite",
 	"description": "A collection of helper types to make your TypeScript code cleaner and safer.",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"author": {
 		"name": "Baptiste Augrain",
 		"email": "daiyam@zokugun.org"
